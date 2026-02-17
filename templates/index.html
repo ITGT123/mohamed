@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>YouTube TV</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+<meta name="theme-color" content="#121212">
+
+</head>
+<body>
+
+<h1>YouTube TV</h1>
+
+<form action="/search">
+    <input type="text" name="query" placeholder="ابحث عن فيديو">
+    <button type="submit">بحث</button>
+</form>
+
+{% if selected_video %}
+<div class="tv-frame">
+    <iframe 
+        src="https://www.youtube.com/embed/{{ selected_video }}" 
+        frameborder="0"
+        allowfullscreen>
+    </iframe>
+</div>
+{% endif %}
+
+{% if videos %}
+<div class="videos">
+    {% for video in videos %}
+    <div class="card">
+        <a href="/search?query={{ request.args.get('query') }}&video={{ video.videoId }}">
+            <img src="{{ video.thumbnail }}">
+            <p>{{ video.title }}</p>
+        </a>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/static/js/sw.js')
+  .then(() => console.log("Service Worker Registered"));
+}
+</script>
+
+</body>
+</html>
